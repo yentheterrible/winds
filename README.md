@@ -1,25 +1,27 @@
 # Winds
 
-Source for the Winds website. The frontend is built with React, TypeScript, Vite and Tailwind in a pnpm workspace. The underlying product is separate from this repo.
+The Winds website, built with React, TypeScript, Vite and Tailwind. This repository contains the site, not the product itself.
 
 ## Local development
+
+The workspace currently targets Linux x64; its workspace configuration excludes native binaries for several other platforms.
 
 ```sh
 corepack enable
 pnpm install --frozen-lockfile
 ```
 
-Set `PORT=3000` and `BASE_PATH=/` before running:
-
 ```sh
-pnpm --filter @workspace/winds-site run dev
+PORT=3000 BASE_PATH=/ pnpm --filter @workspace/winds-site run dev
 ```
 
-The site is in `artifacts/winds-site/`. The same environment variables are needed for its build.
+The frontend is in `artifacts/winds-site/`.
 
 ```sh
 pnpm --filter @workspace/winds-site run typecheck
-pnpm --filter @workspace/winds-site run build
+PORT=3000 BASE_PATH=/ pnpm --filter @workspace/winds-site run build
 ```
 
-Vercel publishes `artifacts/winds-site/dist/public/`. Routing and build settings are in [vercel.json](vercel.json).
+GitHub Actions checks the frontend build and types. Vercel publishes `artifacts/winds-site/dist/public/`. Routing and build settings are in [vercel.json](vercel.json).
+
+The other workspace packages are inherited from the original Replit scaffold.

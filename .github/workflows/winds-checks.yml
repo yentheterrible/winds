@@ -1,0 +1,26 @@
+name: Winds checks
+on:
+  push:
+    paths: ['artifacts/winds-site/**', 'lib/**', '**/package.json', 'pnpm-*.yaml', 'tsconfig*.json', '.npmrc', 'vercel.json', '.github/workflows/winds-checks.yml']
+  pull_request:
+    paths: ['artifacts/winds-site/**', 'lib/**', '**/package.json', 'pnpm-*.yaml', 'tsconfig*.json', '.npmrc', 'vercel.json', '.github/workflows/winds-checks.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PORT: '3000'
+      BASE_PATH: /
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @workspace/winds-site run typecheck
+      - run: pnpm --filter @workspace/winds-site run build
